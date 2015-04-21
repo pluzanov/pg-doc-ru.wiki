@@ -4,17 +4,14 @@
 Использовались PostgreSQL 9.3.1 и Windows7
 
 ### Действия
-1. Скачать исходники PostgreSQL 9.3.1 отсюда:  
-http://www.postgresql.org/ftp/source/v9.3.1/
+1. Скачать исходники [PostgreSQL 9.3.1](http://www.postgresql.org/ftp/source/v9.3.1/)
 
 2. Распаковать в папку, например `с:\postgresql-9.3.1`  
 Далее: `%PG_HOME%`
 
-3. Установить ActiveState Perl отсюда:  
-http://www.activestate.com
+3. Установить [ActiveState Perl](http://www.activestate.com)
 
-4. Распаковать docbook софт в одну папку (далее `c:\docroot`) согласно разделу "16.1.6. Building the Documentation"
-http://www.postgresql.org/docs/9.3/static/install-windows-full.html#AEN26341
+4. Распаковать docbook софт в одну папку (далее `c:\docroot`) согласно разделу [16.1.6. Building the Documentation](http://www.postgresql.org/docs/9.3/static/install-windows-full.html#AEN26341)
 , а именно:
  * OpenJade 1.3.1-2 в поддиректорию c:\docroot\openjade-1.3.1
  * DocBook DTD 4.2 в поддиректорию c:\docroot\docbook
@@ -29,13 +26,13 @@ http://www.postgresql.org/docs/9.3/static/install-windows-full.html#AEN26341
 
 6. Создать файл `%PG_HOME%\src\tools\msvc\buildenv.pl`
 Содержание файла:
-     $ENV{DOCROOT}='c:\docroot';
-     $ENV{SP_ENCODING}='utf-8';
+`     $ENV{DOCROOT}='c:\docroot';`
+     `$ENV{SP_ENCODING}='utf-8';`
 Переменная `SP_ENCODING` нужна, чтобы корректно отображадись ссылки с навигацией docbook (смотри далее п.8)
 
 7. В файле `%PG_HOME%\doc\src\sgml\stylesheet.dsl`
 Найти и заменить:
-     charset=ISO-8859-1
+`     charset=ISO-8859-1`
 на:
      charset=utf-8
 Именно после этой замены генерируемые html файлы будут содержать
